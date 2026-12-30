@@ -291,6 +291,11 @@ if($plus_ral == 1)
 
 $pvp = $db->getVar('SELECT porcentaje FROM tarifa WHERE id = '.$tarifa);
 
+$subida = $db->getVar('SELECT porcentaje FROM tarifa WHERE id = 2');
+
+$precio_modulos = $precio_modulos + (($precio_modulos*$subida)/100)
+$precio_accesorios = $precio_accesorios + (($precio_accesorios*$subida)/100)
+
 $respuesta = array();
 // PRECIO DEL FRENTE
 $respuesta['precio_frente'] = number_format($precio_frente,2,".","");

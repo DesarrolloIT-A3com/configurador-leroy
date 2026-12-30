@@ -156,6 +156,8 @@ if(isset($_POST['plus_ral']) && $_POST['plus_ral'] > 0)				$plus_ral = (int)$_PO
 
 $pvp = $db->getVar('SELECT porcentaje FROM tarifa WHERE id = '.$tarifa);
 
+$subida = $db->getVar('SELECT porcentaje FROM tarifa WHERE id = 2');
+
 
 $precio_tapetas = 0; //  $db->getVar('SELECT precio FROM tapetas WHERE id='.$tapetas);
 $precio_laterales = 0; //  $db->getVar('SELECT precio FROM laterales WHERE id='.$laterales);
@@ -164,6 +166,7 @@ $precio_costados = 0;
 if($costados > 0)
 {
 	$precio_costados = $db->getVar('SELECT precio FROM costados WHERE id=' . $costados);
+	$precio_costados = $precio_costados + (($precio_costados*$subida)/100);
 }
 $precio_fijos = 0;
 if($fijos > 0)
@@ -177,6 +180,7 @@ if($fijos > 0)
 	} else if ($medidas_ancho <= 600) {
 		$precio_fijos = $db->getVar('SELECT fijos.550 FROM fijos WHERE id=' . $fijos);
 	}
+	$precio_fijos = $precio_fijos + (($precio_fijos*$subida)/100);
 }
 
 if ($desmontaje_frente > 0) {
@@ -226,30 +230,39 @@ if ($juego_led > 0) {
 		$ancho_led = 500;
 	}
 	$precio_juego_led = $db->getVar('SELECT juegos_led.' . $ancho_led . ' FROM juegos_led WHERE id=' . $juego_led);
+	$precio_juego_led = $precio_juego_led + (($precio_juego_led*$subida)/100);
+
 } else {
 	$precio_juego_led = 0;
 }
 
 if ($rematar_frente > 0) {
 	$precio_rematar_frente = $db->getVar('SELECT precio FROM rematar_frente WHERE id=' . $rematar_frente);
+	$precio_rematar_frente = $precio_rematar_frente + (($precio_rematar_frente*$subida)/100);
 } else {
 	$precio_rematar_frente = 0;
 }
 
 if ($rematar_interior > 0) {
 	$precio_rematar_interior = $db->getVar('SELECT precio FROM rematar_interior WHERE id=1');
+	$precio_rematar_interior = $precio_rematar_interior + (($precio_rematar_interior*$subida)/100);
+
 } else {
 	$precio_rematar_interior = 0;
 }
 
 if ($sistema_frenos > 0) {
 	$precio_sistema_frenos = $db->getVar('SELECT precio FROM sistema_frenos WHERE id=' . $sistema_frenos);
+	$precio_sistema_frenos = $precio_sistema_frenos + (($precio_sistema_frenos*$subida)/100);
+
 } else {
 	$precio_sistema_frenos = 0;
 }
 
 if($herrajes_negros > 0){
 	$precio_herrajes_negros = $num_puertas * $db->getVar('SELECT precio FROM extras WHERE id = 17');
+	$precio_herrajes_negros = $precio_herrajes_negros + (($precio_herrajes_negros*$subida)/100);
+
 }
 else{
 	$precio_herrajes_negros = 0;
@@ -257,36 +270,42 @@ else{
 
 if ($multitaladro > 0) {
 	$precio_multitaladro =  $db->getVar('SELECT precio FROM extras WHERE id = 18');
+	$precio_multitaladro = $precio_multitaladro + (($precio_multitaladro*$subida)/100);
 } else {
 	$precio_multitaladro = 0;
 }
 
 if ($espejo_extraible > 0) {
 	$precio_espejo_extraible = $db->getVar('SELECT precio FROM extras WHERE id = 19');
+	$precio_espejo_extraible = $precio_espejo_extraible + (($precio_espejo_extraible*$subida)/100);
 } else {
 	$precio_espejo_extraible = 0;
 }
 
 if ($espejo_con_carril > 0) {
-    $precio_espejo_con_carril = $db->getVar('SELECT precio FROM extras WHERE id = 20');
+	$precio_espejo_con_carril = $db->getVar('SELECT precio FROM extras WHERE id = 20');
+	$precio_espejo_con_carril = $precio_espejo_con_carril + (($precio_espejo_con_carril*$subida)/100);
 } else {
 	$precio_espejo_con_carril = 0;
 }
 
 if ($baldas_inclinadas > 0) {
 	$precio_baldas_inclinadas = $db->getVar('SELECT precio FROM extras WHERE id = 21');
+	$precio_baldas_inclinadas = $precio_baldas_inclinadas + (($precio_baldas_inclinadas*$subida)/100);
 } else {
 	$precio_baldas_inclinadas = 0;
 }
 
 if ($remate_interior > 0) {
 	$precio_remate_interior = $db->getVar('SELECT precio FROM extras WHERE id = 22');
+	$precio_remate_interior = $precio_remate_interior + (($precio_remate_interior*$subida)/100);
 } else {
 	$precio_remate_interior = 0;
 }
 
 if ($regleta_led > 0) {
 	$precio_regleta_led = $num_puertas * $db->getVar('SELECT precio FROM regletas_led WHERE id=' . $regleta_led);
+	$precio_regleta_led = $precio_regleta_led + (($precio_regleta_led*$subida)/100);
 } else {
 	$precio_regleta_led = 0;
 }
@@ -297,6 +316,7 @@ if($leds_incrustados > 0){
 
 	$metro_led = $medidas_ancho / 100;
 	$precio_leds_incrustados += $metro_led * $db->getVar('SELECT precio FROM extras WHERE id=14'); // Precio por metro de tira led
+	$precio_leds_incrustados = $precio_leds_incrustados + (($precio_leds_incrustados*$subida)/100);
 
 } else {
 	$precio_leds_incrustados = 0;
@@ -304,12 +324,14 @@ if($leds_incrustados > 0){
 
 if ($frente_abuardillado > 0) {
 	$precio_frente_abuardillado = $db->getVar('SELECT precio FROM extras WHERE id=27');
+	$precio_frente_abuardillado = $precio_frente_abuardillado + (($precio_frente_abuardillado*$subida)/100);
 } else {
 	$precio_frente_abuardillado = 0;
 }
 
 if ($frente_chaflan > 0) {
 	$precio_frente_chaflan = $db->getVar('SELECT precio FROM extras WHERE id=7');
+	$precio_frente_chaflan = $precio_frente_chaflan + (($precio_frente_chaflan*$subida)/100);
 } else {
 	$precio_frente_chaflan = 0;
 }
@@ -324,12 +346,14 @@ if ($recrecer_frente > 0) {
 	{
 		$precio_recrecer_frente = $db->getVar('SELECT precio FROM extras WHERE id=26');
 	}
+	$precio_recrecer_frente = $precio_recrecer_frente + (($precio_recrecer_frente*$subida)/100);
 } else {
 	$precio_recrecer_frente = 0;
 }
 
 if ($kit_plegable > 0) {
 	$precio_kit_plegable = $db->getVar('SELECT precio FROM extras WHERE id=24');
+	$precio_kit_plegable = $precio_kit_plegable + (($precio_kit_plegable*$subida)/100);
 } else {
 	$precio_kit_plegable = 0;
 }
@@ -337,36 +361,42 @@ if ($kit_plegable > 0) {
 
 if ($tirador_cubo > 0) {
 	$precio_tirador_cubo = $num_puertas * $db->getVar('SELECT precio FROM tiradores WHERE id=1');
+	$precio_tirador_cubo = $precio_tirador_cubo + (($precio_tirador_cubo*$subida)/100);
 } else {
 	$precio_tirador_cubo = 0;
 }
 
 if ($tirador_disc > 0) {
 	$precio_tirador_disc = $num_puertas * $db->getVar('SELECT precio FROM tiradores WHERE id=2');
+	$precio_tirador_disc = $precio_tirador_disc + (($precio_tirador_disc*$subida)/100);
 } else {
 	$precio_tirador_disc = 0;
 }
 
 if ($tirador_conic > 0) {
 	$precio_tirador_conic = $num_puertas * $db->getVar('SELECT precio FROM tiradores WHERE id=3');
+	$precio_tirador_conic = $precio_tirador_conic + (($precio_tirador_conic*$subida)/100);
 } else {
 	$precio_tirador_conic = 0;
 }
 
 if ($tirador_line > 0) {
 	$precio_tirador_line = $num_puertas * $db->getVar('SELECT precio FROM tiradores WHERE id=4');
+	$precio_tirador_line = $precio_tirador_line + (($precio_tirador_line*$subida)/100);
 } else {
 	$precio_tirador_line = 0;
 }
 
 if ($unero_rebajado > 0) {
 	$precio_unero_rebajado = $db->getVar('SELECT precio FROM uneros WHERE id=1');
+	$precio_unero_rebajado = $precio_unero_rebajado + (($precio_unero_rebajado*$subida)/100);
 } else {
 	$precio_unero_rebajado = 0;
 }
 
 if ($unero_color_madera > 0) {
 	$precio_unero_color_madera = $db->getVar('SELECT precio FROM uneros WHERE id=2');
+	$precio_unero_color_madera = $precio_unero_color_madera + (($precio_unero_color_madera*$subida)/100);
 } else {
 	$precio_unero_color_madera = 0;
 }
@@ -374,6 +404,7 @@ if ($unero_color_madera > 0) {
 if ($albanileria_con > 0) {
 	$precio_albanileria_con = $db->getVar('SELECT precio FROM albanileria_con_solera WHERE id=' . $albanileria_con);
 	$precio_albanileria_con += $precio_albanileria_con * $pvp / 100;
+	$precio_albanileria_con = $precio_albanileria_con + (($precio_albanileria_con*$subida)/100);
 } else {
 	$precio_albanileria_con = 0;
 }
@@ -381,18 +412,19 @@ if ($albanileria_con > 0) {
 if ($albanileria_sin > 0) {
 	$precio_albanileria_sin = $db->getVar('SELECT precio FROM albanileria_sin_solera WHERE id=' . $albanileria_sin);
 	$precio_albanileria_sin += $precio_albanileria_sin * $pvp / 100;
+	$precio_albanileria_sin = $precio_albanileria_sin + (($precio_albanileria_sin*$subida)/100);
 } else {
 	$precio_albanileria_sin = 0;
 }
 
 if ($km_medicion > 30) {
-	$precio_km_medicion = 2 * ($km_medicion-30);
+	$precio_km_medicion = 2.5 * ($km_medicion-30);
 } else {
 	$precio_km_medicion = 0;
 }
 
 if ($km_montaje > 30) {
-	$precio_km_montaje = 4 * ($km_montaje-30);
+	$precio_km_montaje = 4.5 * ($km_montaje-30);
 } else {
 	$precio_km_montaje = 0;
 }
@@ -404,6 +436,7 @@ if ($extras_1 > 0) {
 		$precio_extras_1 = $db->getVar('SELECT precio FROM extras WHERE id=25');
 		$precio_extras_1 += $precio_extras_1 * $pvp / 100;
 	}
+	$precio_extras_1 = $precio_extras_1 + (($precio_extras_1*$subida)/100);
 } else {
 	$precio_extras_1 = 0;
 }
@@ -411,6 +444,7 @@ if ($extras_1 > 0) {
 if ($extras_2 > 0) {
 	$precio_extras_2 = $db->getVar('SELECT precio FROM extras WHERE id=5');
 	$precio_extras_2 += $precio_extras_2 * $pvp / 100;
+	$precio_extras_2 = $precio_extras_2 + (($precio_extras_2*$subida)/100);
 } else {
 	$precio_extras_2 = 0;
 }
@@ -418,6 +452,7 @@ if ($extras_2 > 0) {
 if ($extras_3 > 0) {
 	$precio_extras_3 = $db->getVar('SELECT precio FROM extras WHERE id=6');
 	$precio_extras_3 += $precio_extras_3 * $pvp / 100;
+	$precio_extras_3 = $precio_extras_3 + (($precio_extras_3*$subida)/100);
 } else {
 	$precio_extras_3 = 0;
 }
@@ -425,6 +460,7 @@ if ($extras_3 > 0) {
 if ($extras_4 > 0) {
 	$precio_extras_4 = $db->getVar('SELECT precio FROM extras WHERE id=8');
 	$precio_extras_4 += $precio_extras_4 * $pvp / 100;
+	$precio_extras_4 = $precio_extras_4 + (($precio_extras_4*$subida)/100);
 } else {
 	$precio_extras_4 = 0;
 }
@@ -432,6 +468,7 @@ if ($extras_4 > 0) {
 if ($extras_5 > 0) {
 	$precio_extras_5 = $db->getVar('SELECT precio FROM extras WHERE id=9');
 	$precio_extras_5 += $precio_extras_5 * $pvp / 100;
+	$precio_extras_5 = $precio_extras_5 + (($precio_extras_5*$subida)/100);
 } else {
 	$precio_extras_5 = 0;
 }
@@ -439,6 +476,7 @@ if ($extras_5 > 0) {
 if ($extras_6 > 0) {
 	$precio_extras_6 = $db->getVar('SELECT precio FROM extras WHERE id=10');
 	$precio_extras_6 += $precio_extras_6 * $pvp / 100;
+	$precio_extras_6 = $precio_extras_6 + (($precio_extras_6*$subida)/100);
 } else {
 	$precio_extras_6 = 0;
 }
@@ -446,6 +484,7 @@ if ($extras_6 > 0) {
 if ($extras_7 > 0) {
 	$precio_extras_7 = $db->getVar('SELECT precio FROM extras WHERE id=11');
 	$precio_extras_7 += $precio_extras_7 * $pvp / 100;
+	$precio_extras_7 = $precio_extras_7 + (($precio_extras_7*$subida)/100);
 } else {
 	$precio_extras_7 = 0;
 }
@@ -453,6 +492,7 @@ if ($extras_7 > 0) {
 if ($extras_8 > 0) {
 	$precio_extras_8 = $db->getVar('SELECT precio FROM extras WHERE id=12');
 	$precio_extras_8 += $precio_extras_8 * $pvp / 100;
+	$precio_extras_8 = $precio_extras_8 + (($precio_extras_8*$subida)/100);
 } else {
 	$precio_extras_8 = 0;
 }
@@ -460,6 +500,7 @@ if ($extras_8 > 0) {
 if ($extras_9 > 0) {
 	$precio_extras_9 = $db->getVar('SELECT precio FROM extras WHERE id=13');
 	$precio_extras_9 += $precio_extras_9 * $pvp / 100;
+	$precio_extras_9 = $precio_extras_9 + (($precio_extras_9*$subida)/100);
 } else {
 	$precio_extras_9 = 0;
 }
@@ -468,6 +509,7 @@ if ($extras_9 > 0) {
 if ($albanileria_sencilla > 0) {
 	$precio_albanileria_sencilla = $db->getVar('SELECT precio FROM albanileria WHERE id=' . $albanileria_sencilla);
 	$precio_albanileria_sencilla += $precio_albanileria_sencilla * $pvp / 100;
+	$precio_albanileria_sencilla = $precio_albanileria_sencilla + (($precio_albanileria_sencilla*$subida)/100);
 } else {
 	$precio_albanileria_sencilla = 0;
 }
@@ -475,6 +517,7 @@ if ($albanileria_sencilla > 0) {
 if ($albanileria_tirar_tabique > 0) {
 	$precio_albanileria_tirar_tabique = $db->getVar('SELECT precio FROM albanileria WHERE id=' . $albanileria_tirar_tabique);
 	$precio_albanileria_tirar_tabique += $precio_albanileria_tirar_tabique * $pvp / 100;
+	$precio_albanileria_tirar_tabique = $precio_albanileria_tirar_tabique + (($precio_albanileria_tirar_tabique*$subida)/100);
 } else {
 	$precio_albanileria_tirar_tabique = 0;
 }
@@ -482,6 +525,7 @@ if ($albanileria_tirar_tabique > 0) {
 if ($albanileria_quitar_solera > 0) {
 	$precio_albanileria_quitar_solera = $db->getVar('SELECT precio FROM albanileria WHERE id=' . $albanileria_quitar_solera);
 	$precio_albanileria_quitar_solera += $precio_albanileria_quitar_solera * $pvp / 100;
+	$precio_albanileria_quitar_solera = $precio_albanileria_quitar_solera + (($precio_albanileria_quitar_solera*$subida)/100);
 } else {
 	$precio_albanileria_quitar_solera = 0;
 }
@@ -489,6 +533,7 @@ if ($albanileria_quitar_solera > 0) {
 if ($albanileria_mover_enchufe > 0) {
 	$precio_albanileria_mover_enchufe = $db->getVar('SELECT precio FROM albanileria WHERE id=' . $albanileria_mover_enchufe);
 	$precio_albanileria_mover_enchufe += $precio_albanileria_mover_enchufe * $pvp / 100;
+	$precio_albanileria_mover_enchufe = $precio_albanileria_mover_enchufe + (($precio_albanileria_mover_enchufe*$subida)/100);
 } else {
 	$precio_albanileria_mover_enchufe = 0;
 }
@@ -496,6 +541,7 @@ if ($albanileria_mover_enchufe > 0) {
 if ($albanileria_costado_pladur > 0) {
 	$precio_albanileria_costado_pladur = $db->getVar('SELECT precio FROM albanileria WHERE id=' . $albanileria_costado_pladur);
 	$precio_albanileria_costado_pladur += $precio_albanileria_costado_pladur * $pvp / 100;
+	$precio_albanileria_costado_pladur = $precio_albanileria_costado_pladur + (($precio_albanileria_costado_pladur*$subida)/100);
 } else {
 	$precio_albanileria_costado_pladur = 0;
 }

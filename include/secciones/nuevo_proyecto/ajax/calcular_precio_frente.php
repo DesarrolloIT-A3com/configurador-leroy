@@ -100,6 +100,11 @@ for($i=1; $i<=$puertas; $i++){
 	}
 }
 
+// Porcentaje de subida que se quita del descuento general
+$subida = $db->getVar('SELECT porcentaje FROM tarifa WHERE id = 2');
+
+$precio = $precio + (($precio*$subida)/100);
+
 $incremento_ral = 0;
 
 if($plus_ral == 1)
